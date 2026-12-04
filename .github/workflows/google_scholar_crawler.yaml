@@ -1,7 +1,6 @@
 name: Get Citation Data
 
-# 默认改为手动触发，避免未配置 GOOGLE_SCHOLAR_ID 时定时报错。
-# 以后配好仓库 Secret: GOOGLE_SCHOLAR_ID 后，可恢复 schedule 触发。
+# Manual dispatch only until GOOGLE_SCHOLAR_ID is configured in repository secrets.
 on:
   workflow_dispatch:
   # schedule:

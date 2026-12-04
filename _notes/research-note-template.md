@@ -1,48 +1,48 @@
 ---
-title: "研究文档编写模板（示例）"
+title: "Research Note Template (Example)"
 date: 2026-12-04
 category: "Guide"
 tags: [Template, Markdown]
-summary: "演示如何在 _notes/ 目录下组织个人研究文档，支持分类索引、LaTeX 公式、表格与代码高亮；不需要时可直接删除本文件。"
+summary: "A starter template showing how to organize personal research notes under _notes/ with categories, LaTeX math, tables, and syntax-highlighted code."
 ---
 
-这篇文档放在仓库的 `_notes/` 目录下，用来验证站点渲染并作为你后续写研究文档的最小模板。
+This sample document lives under `_notes/` to verify page rendering and provide a minimal template for future research notes. Delete this file whenever you no longer need it.
 
-## 1. 新增文档方式
+## 1. Adding a New Note
 
-在 `_notes/` 下新建任意 `.md` 文件（支持再建子文件夹，如 `_notes/papers/xxx.md`），顶部写上 Front Matter：
+Create any `.md` file inside `_notes/` (subdirectories such as `_notes/papers/example.md` are supported) and add a YAML front matter block at the top:
 
 ```yaml
 ---
-title: "文档标题"
+title: "Note Title"
 date: 2026-12-04
 category: "Paper Reading"
 tags: [Encrypted Traffic, Survey]
-summary: "一句话概括文档核心内容，会显示在首页和归档列表。"
+summary: "One-line summary shown on the homepage and archive list."
 ---
 ```
 
-保存后执行 `git add . && git commit -m "add note" && git push`，1~2 分钟内就会自动出现在首页的 **Research Notes** 和 `/notes/` 分类目录里。
+Run `git add . && git commit -m "add note" && git push`, and the note appears automatically under **Research Notes** on the homepage and on `/notes/`.
 
-## 2. 数学公式测试（MathJax）
+## 2. Math Equations (MathJax)
 
-行内公式示例：给定流序列 $X = \{x_1, x_2, \dots, x_T\}$，交叉熵损失记为 $\mathcal{L}_{\text{CE}}$。
+Inline math: given a packet flow sequence $X = \{x_1, x_2, \dots, x_T\}$, the cross-entropy loss is denoted by $\mathcal{L}_{\text{CE}}$.
 
-块级公式示例：
+Block equation:
 
 $$
 \mathcal{L}(\theta) = -\frac{1}{N} \sum_{i=1}^{N} \sum_{c=1}^{C} y_{i,c} \log p_\theta(c \mid x_i)
 $$
 
-## 3. 表格与代码测试
+## 3. Tables and Code Blocks
 
-| 维度 | 说明 | 备注 |
+| Component | Usage | Notes |
 | :--- | :--- | :--- |
-| 文本与目录 | 标准 GFM Markdown | 支持子目录自动映射 URL |
-| 图片资源 | 放进 `images/notes/` | 用 `![说明](/images/notes/demo.png)` 引用 |
-| 公式渲染 | MathJax 3 | 支持 `$...$` 与 `$$...$$` |
+| Text & Folders | Standard GFM Markdown | Subfolders map directly to URLs |
+| Images | Place under `images/notes/` | Reference as `![caption](/images/notes/demo.png)` |
+| Equations | MathJax 3 | Supports `$...$` and `$$...$$` |
 
 ```python
-def hello_research(topic: str) -> str:
-    return f"Organizing research notes on: {topic}"
+def summarize_topic(topic: str) -> str:
+    return f"Research note on {topic}"
 ```

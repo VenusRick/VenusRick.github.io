@@ -14,24 +14,15 @@ google_site_verification :
 bing_site_verification   :
 baidu_site_verification  :
 
-# Site Author (后续填好个人资料取消注释或补全即可)
+# Site Author
 author:
-  name             : "Qiming Yu (于启明)"
+  name             : "Qiming Yu"
   avatar           : "/images/avatar.jpg"
-  bio              : "Ph.D. Student"
-  location         : ""
-  employer         : ""
+  uri              : "https://venusrick.github.io"
   email            : "yuqiming1014@gmail.com"
   github           : "VenusRick"
-  googlescholar    : ""       # 例如: "https://scholar.google.com/citations?user=YOUR_ID"
-  orcid            : ""       # 例如: "https://orcid.org/xxxx-xxxx-xxxx-xxxx"
-  dblp             : ""
-  researchgate     : ""
-  linkedin         : ""
-  twitter          : ""
-  uri              : ""
 
-# Collections: 个人研究文档集合（放到 _notes/ 目录下的 .md 会自动生成网页）
+# Collections: Markdown files under _notes/ are rendered as research note pages
 collections:
   notes:
     output: true
@@ -104,7 +95,7 @@ defaults:
     values:
       layout: default
       author_profile: true
-  # _notes (研究文档默认布局)
+  # _notes
   - scope:
       path: ""
       type: notes
@@ -121,7 +112,7 @@ sass:
 permalink: /:categories/:title/
 timezone: Asia/Shanghai
 
-# Plugins (GitHub Pages 官方白名单插件)
+# Plugins (GitHub Pages supported plugins)
 plugins:
   - jekyll-paginate
   - jekyll-sitemap
