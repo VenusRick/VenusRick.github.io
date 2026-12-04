@@ -21,7 +21,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-## Step 0 项目初始化 {: #step-0}
+<h2 id="step-0">Step 0 项目初始化</h2>
 
 **目的**：一次性建好目录、Agent 规则文件和三份贯穿文件（`spine.md`、`decisions.md`、`ledger.csv`）。
 **人把关**：填好课题名、目标会议、领域专项风险。
@@ -61,7 +61,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-## Step 1 文献收集与方向扫描 {: #step-1}
+<h2 id="step-1">Step 1 文献收集与方向扫描</h2>
 
 **目的**：日常看到好论文随时入库；开题期系统摸清领域主流路线、审稿雷区与真空白。
 **人把关**：A 档论文亲自读原文；抽查 5 行文献矩阵防编造；拍板 1–2 篇进 Step 2 复现（记入 `decisions.md`）。
@@ -164,7 +164,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-## Step 2 基线复现与验毒 {: #step-2}
+<h2 id="step-2">Step 2 基线复现与验毒</h2>
 
 **目的**：跑通 1–2 个强基线作底座，查清论文与代码的出入、测出数据集捷径泄漏，把异常现象攒成 Motivation 证据。
 **人把关**：核对代码差异项；亲看复现与泄漏探针原始日志；拍板基座基线及 commit（记入 `decisions.md`）。
@@ -272,7 +272,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-## Step 3 立意交锋与定主线 {: #step-3}
+<h2 id="step-3">Step 3 立意交锋与定主线</h2>
 
 **目的**：用多视角独立挑刺把候选立意的逻辑漏洞与撞车风险提前打穿，再由你拍板定 `spine.md`，并用最小动机实验验证。
 **CLI 实操方式**：
@@ -452,7 +452,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-## Step 4 方案设计与代码实现 {: #step-4}
+<h2 id="step-4">Step 4 方案设计与代码实现</h2>
 
 **目的**：把已验证的 Motivation 拆解为技术障碍 → 设计精炼方案（1 核心 + ≤2 辅助）及消融替代 → 开关化写代码 → 新会话逐公式核对并做退化验证。
 **人把关**：每个模块回指 Motivation；理论命题假设自己验算；实现核对全绿 + 开关全关与基线逐值一致。
@@ -539,7 +539,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-## Step 5 实验设计、跑数与复盘 {: #step-5}
+<h2 id="step-5">Step 5 实验设计、跑数与复盘</h2>
 
 **目的**：先预判审稿人问题再反推实验；冻结评测协议并独立核对评测代码；批量派单跑数；独立对账并复盘回写假摘要。**证据未站稳就回到 Step 4/5 循环，站稳后冻结证据转入写作。**
 **人把关**：审定并冻结 `eval_protocol_frozen.md`（记日期与 commit 进 `decisions.md`）；亲自核对手算样例；抽查 ≥2 份原始训练日志；审批假摘要更新与证据冻结。
@@ -680,7 +680,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-## Step 6 论文写作 {: #step-6}
+<h2 id="step-6">Step 6 论文写作</h2>
 
 **目的**：按 **方法 → 实验 → 摘要 → Intro → 结论 → Related Work** 顺写，每节在同一个 CLI 会话里分三步推（**L1 段落骨架 → 人审 → L2 带来源要点 → 人审 → L3 成文**），成文后立即开 `[新会话]` 过红区核查，最后人逐句精读。
 **四条写作原则**：
@@ -853,7 +853,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-## Step 7 终审、模拟审稿与闭环 {: #step-7}
+<h2 id="step-7">Step 7 终审、模拟审稿与闭环</h2>
 
 **目的**：交稿前做最后一道机器+人工全量防线；投稿后高效打 Rebuttal；把踩坑和经验回流到下一篇课题，跑成完整闭环。
 **人把关**：所有数字与引用 100% 核实；处置模拟审稿 Top 3 拒稿风险；从头到尾亲自逐句通读终稿。
@@ -976,7 +976,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-## 附录：最小模板库 {: #appendix}
+<h2 id="appendix">附录：最小模板库</h2>
 
 <details markdown="1">
 <summary><strong>A. 课题目录结构</strong></summary>
