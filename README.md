@@ -8,10 +8,10 @@
 | :--- | :--- |
 | `_config.yml` | 站点标题、头像、个人资料与外链 |
 | `_data/navigation.yml` | 顶部导航栏入口 |
-| `_pages/about.md` | 首页正文（About / Research Notes / Updates / Publications） |
+| `_pages/about.md` | 首页正文（About Me / Research Notes） |
 | `_pages/notes.md` | `/notes/` 研究文档按分类自动汇总页 |
 | `_notes/` | **个人研究文档目录**（放 `.md` 文件自动成页并加入索引） |
-| `images/` | 头像（`avatar-placeholder.svg`）与文档配图（建议放 `images/notes/`） |
+| `images/` | 头像（`avatar.jpg`）与文档配图（建议放 `images/notes/`） |
 
 ## 日常使用
 

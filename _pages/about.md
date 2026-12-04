@@ -12,11 +12,9 @@ redirect_from:
 
 # About Me
 
-<p class="placeholder-hint">Bio and research profile coming soon. Currently organizing personal research notes and technical documents here.</p>
+I am currently a Ph.D. student. My research interests focus on **Encrypted Traffic Classification** and **Network Traffic Analysis**.
 
-<!-- 后续完善个人简介时，替换上面一行即可，例如：
-I am a graduate student at ..., focusing on ...
--->
+This site primarily organizes my personal research notes and technical documents. Feel free to contact me via [yuqiming1014@gmail.com](mailto:yuqiming1014@gmail.com).
 
 <span class="anchor" id="research-notes"></span>
 
@@ -42,29 +40,3 @@ I am a graduate student at ..., focusing on ...
 {% else %}
 <p class="placeholder-hint">No research notes yet.</p>
 {% endif %}
-
-<span class="anchor" id="updates"></span>
-
-# Updates
-
-- *2026.12*: Homepage initialized for organizing personal research notes and documents.
-
-<span class="anchor" id="publications"></span>
-
-# Publications
-
-<p class="placeholder-hint">Coming soon.</p>
-
-<!-- 后续有论文时，可直接按下面模板解注释填写（带缩略图与会议标签）：
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Venue 2026</div><img src="{{ '/images/500x300.png' | relative_url }}" alt="paper teaser" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[Paper Title Here](https://example.com)
-
-**Your Name**, Co-author A, Co-author B
-
-[**Paper**](https://example.com) | [**Code**](https://github.com/VenusRick)
-- One-sentence summary of the method and main takeaway.
-</div>
-</div>
--->

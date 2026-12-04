@@ -5,15 +5,3 @@ main:
 
   - title: "Research Notes"
     url: "/notes/"
-
-  - title: "Updates"
-    url: "/#updates"
-
-  - title: "Publications"
-    url: "/#publications"
-
-  # 后续有内容时取消注释即可开启导航锚点
-  # - title: "Honors & Awards"
-  #   url: "/#honors"
-  # - title: "Education"
-  #   url: "/#education"

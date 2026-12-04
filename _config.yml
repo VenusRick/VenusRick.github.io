@@ -1,5 +1,5 @@
 # Site Settings
-title                    : "VenusRick"
+title                    : "Qiming Yu"
 description              : ""
 url                      : "https://venusrick.github.io"
 baseurl                  : ""
@@ -16,12 +16,12 @@ baidu_site_verification  :
 
 # Site Author (后续填好个人资料取消注释或补全即可)
 author:
-  name             : "VenusRick"
-  avatar           : "/images/avatar-placeholder.svg"
-  bio              : ""       # 例如: "Ph.D. Student / M.S. Student"
-  location         : ""       # 例如: "Changsha, China"
-  employer         : ""       # 例如: "University / Lab"
-  email            : ""       # 例如: "you@example.com"
+  name             : "Qiming Yu (于启明)"
+  avatar           : "/images/avatar.jpg"
+  bio              : "Ph.D. Student"
+  location         : ""
+  employer         : ""
+  email            : "yuqiming1014@gmail.com"
   github           : "VenusRick"
   googlescholar    : ""       # 例如: "https://scholar.google.com/citations?user=YOUR_ID"
   orcid            : ""       # 例如: "https://orcid.org/xxxx-xxxx-xxxx-xxxx"
