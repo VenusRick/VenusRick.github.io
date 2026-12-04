@@ -67,14 +67,11 @@ document.addEventListener("DOMContentLoaded", function () {
     body.insertBefore(toolbar, body.firstChild);
   }
 
-  // Add Copy button to every fenced code block
-  var codeBlocks = body.querySelectorAll("div.highlighter-rouge, pre > code");
-  var handled = new Set();
-  codeBlocks.forEach(function (el) {
-    var container = el.classList.contains("highlighter-rouge") ? el : el.parentElement;
-    if (!container || handled.has(container)) return;
-    handled.add(container);
-    var codeEl = container.querySelector("code");
+  // Add a single Copy button to every fenced code block
+  var blocks = body.querySelectorAll("div.highlighter-rouge, pre");
+  blocks.forEach(function (el) {
+    if (el.tagName === "PRE" && el.closest("div.highlighter-rouge")) return;
+    var codeEl = el.querySelector("code");
     if (!codeEl) return;
 
     var btn = document.createElement("button");
@@ -90,8 +87,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
     });
-    container.style.position = "relative";
-    container.appendChild(btn);
+    el.style.position = "relative";
+    el.appendChild(btn);
   });
 });
 </script>
