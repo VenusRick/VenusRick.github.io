@@ -108,6 +108,10 @@ h1:before, .anchor:before {
     font-size: .8em;
 }
 
+.page__content {
+    line-height: 1.68;
+}
+
 /* Research Notes listing & article styles */
 .note-list {
     list-style: none;
@@ -256,7 +260,7 @@ h1:before, .anchor:before {
         }
 
         .highlight {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             line-height: 1.68;
             font-family: Consolas, Monaco, "SFMono-Regular", "PingFang SC", "Microsoft YaHei", monospace;
             color: #2c353d;
