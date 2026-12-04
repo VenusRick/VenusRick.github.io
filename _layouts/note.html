@@ -1,0 +1,39 @@
+---
+layout: default
+---
+
+<div class="note-breadcrumb">
+  <a href="{{ '/notes/' | relative_url }}">&larr; Back to Research Notes</a>
+</div>
+
+<header class="note-header">
+  <h1 class="note-title">{{ page.title }}</h1>
+  <div class="note-meta">
+    {% if page.date %}
+      <span class="note-meta-item"><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> {{ page.date | date: "%Y-%m-%d" }}</span>
+    {% endif %}
+    {% if page.category and page.category != "" %}
+      <span class="note-badge">{{ page.category }}</span>
+    {% endif %}
+    {% if page.tags and page.tags.size > 0 %}
+      <span class="note-tags">
+        {% for tag in page.tags %}
+          <span class="note-tag">#{{ tag }}</span>
+        {% endfor %}
+      </span>
+    {% endif %}
+  </div>
+  {% if page.summary and page.summary != "" %}
+    <p class="note-summary">{{ page.summary }}</p>
+  {% endif %}
+</header>
+
+<div class="note-body">
+  {{ content }}
+</div>
+
+<div class="note-footer">
+  <a href="{{ '/notes/' | relative_url }}">&larr; All Research Notes</a>
+  <span class="note-footer-sep">&middot;</span>
+  <a href="{{ '/' | relative_url }}">Back to Homepage</a>
+</div>

@@ -1,0 +1,142 @@
+# Site Settings
+title                    : "VenusRick"
+description              : ""
+url                      : "https://venusrick.github.io"
+baseurl                  : ""
+repository               : "VenusRick/VenusRick.github.io"
+google_scholar_stats_use_cdn : true
+
+# Google Analytics
+google_analytics_id      :
+
+# SEO Related
+google_site_verification :
+bing_site_verification   :
+baidu_site_verification  :
+
+# Site Author (后续填好个人资料取消注释或补全即可)
+author:
+  name             : "VenusRick"
+  avatar           : "/images/avatar-placeholder.svg"
+  bio              : ""       # 例如: "Ph.D. Student / M.S. Student"
+  location         : ""       # 例如: "Changsha, China"
+  employer         : ""       # 例如: "University / Lab"
+  email            : ""       # 例如: "you@example.com"
+  github           : "VenusRick"
+  googlescholar    : ""       # 例如: "https://scholar.google.com/citations?user=YOUR_ID"
+  orcid            : ""       # 例如: "https://orcid.org/xxxx-xxxx-xxxx-xxxx"
+  dblp             : ""
+  researchgate     : ""
+  linkedin         : ""
+  twitter          : ""
+  uri              : ""
+
+# Collections: 个人研究文档集合（放到 _notes/ 目录下的 .md 会自动生成网页）
+collections:
+  notes:
+    output: true
+    permalink: /notes/:path/
+
+# Reading Files
+include:
+  - .htaccess
+  - _pages
+  - files
+exclude:
+  - docs
+  - google_scholar_crawler
+  - "*.sublime-project"
+  - "*.sublime-workspace"
+  - .asset-cache
+  - .bundle
+  - .jekyll-assets-cache
+  - .sass-cache
+  - .github
+  - CHANGELOG
+  - Capfile
+  - Gemfile
+  - Gemfile.lock
+  - Gruntfile.js
+  - LICENSE
+  - README.md
+  - Rakefile
+  - run_server.sh
+  - assets/js/_main.js
+  - assets/js/plugins
+  - assets/js/vendor
+  - config
+  - gulpfile.js
+  - log
+  - node_modules
+  - package.json
+  - tmp
+  - vendor
+keep_files:
+  - .git
+  - .svn
+encoding: "utf-8"
+markdown_ext: "markdown,mkdown,mkdn,mkd,md"
+
+# Conversion
+markdown: kramdown
+highlighter: rouge
+lsi: false
+excerpt_separator: "\n\n"
+incremental: false
+
+# Markdown Processing
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  footnote_nr: 1
+  entity_output: as_char
+  toc_levels: 1..6
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+  enable_coderay: false
+
+# Defaults
+defaults:
+  # _pages
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+      author_profile: true
+  # _notes (研究文档默认布局)
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+      author_profile: true
+
+# Sass/SCSS
+sass:
+  sass_dir: _sass
+  style: compressed
+
+# Outputting
+permalink: /:categories/:title/
+timezone: Asia/Shanghai
+
+# Plugins (GitHub Pages 官方白名单插件)
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-gist
+  - jekyll-feed
+  - jekyll-redirect-from
+whitelist:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-gist
+  - jekyll-feed
+  - jemoji
+
+# HTML Compression
+compress_html:
+  clippings: all
+  ignore:
+    envs: development
