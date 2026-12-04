@@ -1,33 +1,32 @@
 ---
-title: "Human-AI Collaborative Research Manual"
+title: "Research Manual"
 date: 2026-12-04
-category: "Methodology"
-tags: [Workflow, LLM Agents, Playbook]
-summary: "An end-to-end human-AI research workflow and prompt playbook covering literature review, baseline reproduction, idea vetting, experimentation, paper writing, and rebuttal (in Chinese)."
+category: "Workflow"
+tags: [AI, Playbook]
+summary: "Human-AI workflow and prompt playbook for research, from survey to rebuttal (in Chinese)."
 ---
 
-| 点这里直达 | 你现在想干嘛 |
+| 入口 | 适用场景 |
 |---|---|
-| [Step 0 项目初始化](#step-0) | 开一个新课题，先建好规范目录和 Agent 铁律 |
-| [1.1 单篇论文快采入库](#step-1) | 刷到一篇不错的论文，让 CLI 立刻吃透并入库 |
-| [1.2 – 1.4 批量调研与找空白](#step-1) | 系统调研一个方向、建文献表、查审稿雷区 |
-| [Step 2 基线复现与验毒](#step-2) | 复现论文代码、查论文与代码出入、测数据泄漏 |
-| [Step 3 立意交锋与定主线](#step-3) | 有几个模糊想法，想让多视角 Agent 互相挑刺 |
-| [Step 4 方案设计与代码实现](#step-4) | 设计创新点、写开关化代码、核对公式与退化验证 |
-| [Step 5 实验设计跑数与复盘](#step-5) | 冻结评测协议、核对评测口径、派单跑实验、复盘 |
-| [Step 6 论文写作](#step-6) | 按节写论文（方法/实验/摘要/Intro/结论/RW）与画图 |
-| [Step 7 终审模拟审稿与闭环](#step-7) | 交稿前抓错、模拟审稿、写 Rebuttal 与结项复盘 |
-| [附录：最小模板库](#appendix) | 查目录结构、`AGENTS.md`、`spine.md` 等模板原文 |
+| [项目初始化](#init) | 新开课题，搭目录与 Agent 铁律 |
+| [文献调研](#survey) | 单篇快采、批量建表、查审稿雷区与找空白 |
+| [基线复现与验毒](#repro) | 复现基线、核对代码与论文出入、测数据泄漏 |
+| [立意定主线](#idea) | 多视角挑刺、定主线卡、跑动机实验 |
+| [方法设计与实现](#method) | 写方法卡与消融清单、开关化实现、退化验证 |
+| [实验与复盘](#exp) | 冻结评测协议、核对口径、派单跑数、对账复盘 |
+| [论文写作](#writing) | 按节成文、红区核查、绘图脚本 |
+| [终审与 Rebuttal](#review) | 交稿快检、模拟审稿、正式 Rebuttal、结项沉淀 |
+| [常用模板](#templates) | 目录结构、`AGENTS.md`、`spine.md` 等模板原文 |
 
 ---
 
-<h2 id="step-0">Step 0 项目初始化</h2>
+<h2 id="init">项目初始化</h2>
 
 **目的**：一次性建好目录、Agent 规则文件和三份贯穿文件（`spine.md`、`decisions.md`、`ledger.csv`）。
 **人把关**：填好课题名、目标会议、领域专项风险。
 
 <details markdown="1">
-<summary><strong>【0.1】一键初始化课题脚手架</strong>（开新课题跑一次）</summary>
+<summary><strong>一键初始化课题</strong></summary>
 
 ```text
 你是科研工程助手，帮我在当前目录初始化一个新课题工作区。
@@ -61,13 +60,13 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-<h2 id="step-1">Step 1 文献收集与方向扫描</h2>
+<h2 id="survey">文献调研</h2>
 
 **目的**：日常看到好论文随时入库；开题期系统摸清领域主流路线、审稿雷区与真空白。
-**人把关**：A 档论文亲自读原文；抽查 5 行文献矩阵防编造；拍板 1–2 篇进 Step 2 复现（记入 `decisions.md`）。
+**人把关**：A 档论文亲自读原文；抽查 5 行文献矩阵防编造；拍板 1–2 篇进入基线复现（记入 `decisions.md`）。
 
 <details markdown="1">
-<summary><strong>【1.1】单篇论文快采入库</strong> <code>[可随时用]</code>（刷到好论文立刻丢给 CLI）</summary>
+<summary><strong>单篇论文快采</strong> <code>随时可用</code></summary>
 
 ```text
 你是领域研究助手，快速精读下面这篇论文并结构化入库。
@@ -93,7 +92,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【1.2】方向批量扫文献与建矩阵</strong>（系统摸底一个方向）</summary>
+<summary><strong>批量文献扫描</strong></summary>
 
 ```text
 你是领域调研员，对指定方向做系统文献扫描并建立文献矩阵。
@@ -120,7 +119,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【1.3】OpenReview / 审稿意见雷区提炼</strong></summary>
+<summary><strong>审稿雷区提炼</strong></summary>
 
 ```text
 你是顶会领域审稿分析员，提炼本方向审稿人的真实关注点与拒稿雷区。
@@ -140,7 +139,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【1.4】研究空白三分类</strong></summary>
+<summary><strong>研究空白分类</strong></summary>
 
 ```text
 你是研究选题分析员，基于文献与审稿记录筛选真正值得切入的研究空白。
@@ -164,13 +163,13 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-<h2 id="step-2">Step 2 基线复现与验毒</h2>
+<h2 id="repro">基线复现与验毒</h2>
 
 **目的**：跑通 1–2 个强基线作底座，查清论文与代码的出入、测出数据集捷径泄漏，把异常现象攒成 Motivation 证据。
 **人把关**：核对代码差异项；亲看复现与泄漏探针原始日志；拍板基座基线及 commit（记入 `decisions.md`）。
 
 <details markdown="1">
-<summary><strong>【2.1】基线复现执行</strong></summary>
+<summary><strong>基线复现</strong></summary>
 
 ```text
 你是实验工程师，严格按官方设置复现目标基线。
@@ -197,7 +196,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【2.2】基线代码 vs 论文一致性核对</strong> <code>[新会话]</code></summary>
+<summary><strong>代码与论文核对</strong> <code>新会话</code></summary>
 
 ```text
 你是独立代码审计员（只核对，不改代码），逐项比对基线代码是否与论文声明一致。
@@ -223,7 +222,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【2.3】数据集捷径与泄漏探针</strong></summary>
+<summary><strong>捷径与泄漏探针</strong></summary>
 
 ```text
 你是数据审计员，检测数据集是否存在非语义捷径泄漏，并测试基线在更严划分下的掉点。
@@ -249,7 +248,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【2.4】复现异常归档（攒 Motivation 弹药）</strong></summary>
+<summary><strong>复现异常归档</strong></summary>
 
 ```text
 你是科研复盘助手，把复现阶段发现的所有异常收敛成潜在研究切入点。
@@ -272,18 +271,14 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-<h2 id="step-3">Step 3 立意交锋与定主线</h2>
+<h2 id="idea">立意定主线</h2>
 
 **目的**：用多视角独立挑刺把候选立意的逻辑漏洞与撞车风险提前打穿，再由你拍板定 `spine.md`，并用最小动机实验验证。
-**CLI 实操方式**：
-1. 先跑 `3.1` 打包事实材料。
-2. 开 1 个会话跑 `3.2a`（作者提 2–3 个立意）。
-3. 并行开 3 个 `[新会话]` 分别跑 `3.2b` 导师、`3.2c` 审稿人 A、`3.2d` 审稿人 B（互相不可见）。
-4. 视需要让作者会话再跑 1 轮回应，3 个审稿会话复议；最后开 1 个 `[新会话]` 跑 `3.2e` AC 汇总。
+**CLI 实操顺序**：打包会前材料 → 开 1 个会话跑「作者」提候选立意 → 并行开 3 个新会话分别跑「导师 / 审稿人 A / 审稿人 B」（互相不可见）→ 视需要由作者回应并复议 → 新会话跑「AC」汇总分歧。
 **人把关**：亲读原始意见 + 审稿人 A 找到的最致命 1–2 篇撞车论文；拍板立意写进 `spine.md` 与 `decisions.md`；看动机实验结果决定继续或回退。
 
 <details markdown="1">
-<summary><strong>【3.1】打包立意会前材料</strong></summary>
+<summary><strong>立意会前材料</strong></summary>
 
 ```text
 你是资料汇编员，把前两步的已有事实压缩成一份中立会前材料包（只汇编，不加新判断，不替人选题）。
@@ -305,7 +300,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【3.2a】立意角色：作者（陈述 / 回应）</strong></summary>
+<summary><strong>角色：作者（陈述 / 回应）</strong></summary>
 
 **第 1 轮：陈述立意**
 
@@ -338,7 +333,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【3.2b】立意角色：导师（价值与体量把关）</strong> <code>[新会话]</code></summary>
+<summary><strong>角色：导师（价值把关）</strong> <code>新会话</code></summary>
 
 ```text
 你是[填入方向]领域资深导师，发过多篇[目标会议]论文。评估作者的候选立意是否值得做、能否在[时间约束]内做成并撑起目标会议。
@@ -360,7 +355,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【3.2c】立意角色：审稿人 A（新颖性查重）</strong> <code>[新会话]</code></summary>
+<summary><strong>角色：审稿人 A（查重）</strong> <code>新会话</code></summary>
 
 ```text
 你是[目标会议]资深审稿人，主审新颖性，对“换数据集/拼模块”严格把关。
@@ -380,7 +375,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【3.2d】立意角色：审稿人 B（Motivation 与实验挑刺）</strong> <code>[新会话]</code></summary>
+<summary><strong>角色：审稿人 B（挑刺）</strong> <code>新会话</code></summary>
 
 ```text
 你是[目标会议]审稿人，专挑逻辑漏洞、替代解释和实验缺陷。
@@ -403,7 +398,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【3.2e】立意角色：AC（汇总分歧清单）</strong> <code>[新会话]</code></summary>
+<summary><strong>角色：AC（汇总分歧）</strong> <code>新会话</code></summary>
 
 ```text
 你是领域主席（AC），汇总本次立意交锋的共识与分歧，供研究者最终拍板（你不做最终决定）。
@@ -423,7 +418,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【3.3】动机实验设计 + 假摘要 v0</strong>（你拍板并填完 <code>spine.md</code> 1–3 节后跑）</summary>
+<summary><strong>动机实验与假摘要</strong></summary>
 
 ```text
 你是科研方案助手，为已拍板的主线设计最小动机实验，并起草假摘要 v0。
@@ -452,13 +447,13 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-<h2 id="step-4">Step 4 方案设计与代码实现</h2>
+<h2 id="method">方法设计与实现</h2>
 
 **目的**：把已验证的 Motivation 拆解为技术障碍 → 设计精炼方案（1 核心 + ≤2 辅助）及消融替代 → 开关化写代码 → 新会话逐公式核对并做退化验证。
 **人把关**：每个模块回指 Motivation；理论命题假设自己验算；实现核对全绿 + 开关全关与基线逐值一致。
 
 <details markdown="1">
-<summary><strong>【4.1】方法卡与消融替代清单</strong></summary>
+<summary><strong>方法卡与消融清单</strong></summary>
 
 ```text
 你是算法架构师，把 Motivation 拆解为可实现的方法设计，并同步规划消融替代方案。
@@ -484,7 +479,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【4.2】方法代码实现（开关化 + 单测 + 冒烟）</strong></summary>
+<summary><strong>开关化代码实现</strong></summary>
 
 ```text
 你是深度学习算法工程师，按方法卡在基线代码上实现新模块与消融替代。
@@ -511,7 +506,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【4.3】实现核对：代码 vs 方法卡 + 退化验证</strong> <code>[新会话]</code></summary>
+<summary><strong>实现核对与退化验证</strong> <code>新会话</code></summary>
 
 ```text
 你是独立代码审计员（只核对，不改代码），逐公式审查实现是否与方法卡严格一致，并运行退化验证。
@@ -539,13 +534,13 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-<h2 id="step-5">Step 5 实验设计、跑数与复盘</h2>
+<h2 id="exp">实验与复盘</h2>
 
-**目的**：先预判审稿人问题再反推实验；冻结评测协议并独立核对评测代码；批量派单跑数；独立对账并复盘回写假摘要。**证据未站稳就回到 Step 4/5 循环，站稳后冻结证据转入写作。**
+**目的**：先预判审稿人问题再反推实验；冻结评测协议并独立核对评测代码；批量派单跑数；独立对账并复盘回写假摘要。**证据未站稳就回到方法设计与实验循环，站稳后冻结证据转入写作。**
 **人把关**：审定并冻结 `eval_protocol_frozen.md`（记日期与 commit 进 `decisions.md`）；亲自核对手算样例；抽查 ≥2 份原始训练日志；审批假摘要更新与证据冻结。
 
 <details markdown="1">
-<summary><strong>【5.1】审稿人问题清单 + 实验矩阵 + 评测协议草案</strong></summary>
+<summary><strong>实验矩阵与评测协议</strong></summary>
 
 ```text
 你是实验架构师，从目标会议审稿人视角反推完整实验矩阵与评测协议草案。
@@ -574,7 +569,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【5.2】评测代码 vs 冻结协议核对 + 手算样例</strong> <code>[新会话]</code></summary>
+<summary><strong>评测代码核对与手算</strong> <code>新会话</code></summary>
 
 ```text
 你是独立评测审计员（只核对，不改代码），确保本文代码与所有基线代码严格遵守冻结的评测协议。
@@ -602,7 +597,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【5.3】实验执行单</strong>（每批跑实验填好直接丢给执行 Agent）</summary>
+<summary><strong>实验执行单</strong></summary>
 
 ```text
 你是实验执行工程师，严格按以下执行单运行本批实验并入账。
@@ -632,7 +627,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【5.4】结果对账</strong> <code>[新会话]</code></summary>
+<summary><strong>结果对账</strong> <code>新会话</code></summary>
 
 ```text
 你是独立审计员，跳过执行回报总结，直接基于原始日志与结果文件做全量重算对账。
@@ -654,7 +649,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【5.5】复盘报告与假摘要回写</strong></summary>
+<summary><strong>复盘与假摘要回写</strong></summary>
 
 ```text
 你是科研复盘分析师，基于对账后的真实结果评估实验假设、更新主线并起草新版假摘要。
@@ -676,11 +671,11 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 </details>
 
-> **证据冻结确认点**：确认 `spine.md` 待写 Claim 全为「已支撑」、`ledger.csv` 记录 commit/tag、评测协议未改动，在 `decisions.md` 记一笔即进入 Step 6。写作期间若补实验，回 Step 5 走完对账入账再引用。
+> **证据冻结确认点**：确认 `spine.md` 待写 Claim 全为「已支撑」、`ledger.csv` 记录 commit/tag、评测协议未改动，在 `decisions.md` 记一笔即进入论文写作；写作期间若补实验，走完对账入账后再引用。
 
 ---
 
-<h2 id="step-6">Step 6 论文写作</h2>
+<h2 id="writing">论文写作</h2>
 
 **目的**：按 **方法 → 实验 → 摘要 → Intro → 结论 → Related Work** 顺写，每节在同一个 CLI 会话里分三步推（**L1 段落骨架 → 人审 → L2 带来源要点 → 人审 → L3 成文**），成文后立即开 `[新会话]` 过红区核查，最后人逐句精读。
 **四条写作原则**：
@@ -690,7 +685,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 4. 所有数字 100% 来自 `ledger.csv`，符号统一遵循 `notation.md`。
 
 <details markdown="1">
-<summary><strong>【6.0】红区文字核查</strong> <code>[新会话]</code>（每写完一节必跑一次）</summary>
+<summary><strong>红区文字核查</strong> <code>新会话</code></summary>
 
 ```text
 你是独立论文审校员（只报问题，不重写全文），逐句核查本节草稿的全部红区风险。
@@ -716,7 +711,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【6.1】W1 方法节 + Figure 2 架构图</strong>（同会话按 L1→L2→L3 推进）</summary>
+<summary><strong>方法节与架构图</strong></summary>
 
 ```text
 你是顶会论文写作搭档，协助我完成「Method 方法节」（语言：[英文/中文]，篇幅：[目标页数/词数]）。
@@ -742,7 +737,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【6.2】W2 实验节 + 图表脚本</strong>（同会话按 L1→L2→L3 推进）</summary>
+<summary><strong>实验节与绘图脚本</strong></summary>
 
 ```text
 你是顶会论文写作搭档，协助我完成「Experiments 实验节」（语言：[英文/中文]，篇幅：[目标页数/词数]）。
@@ -770,7 +765,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【6.3】W3 摘要</strong></summary>
+<summary><strong>摘要</strong></summary>
 
 ```text
 你是顶会论文写作搭档，基于定稿主线与主表起草「Abstract 摘要」（语言：[英文/中文]，字数上限：[会议要求]）。
@@ -789,7 +784,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【6.4】W4 Introduction + Figure 1 动机图</strong>（同会话按 L1→L2→L3 推进）</summary>
+<summary><strong>Introduction 与动机图</strong></summary>
 
 ```text
 你是顶会论文写作搭档，协助我完成「Introduction 引言」（语言：[英文/中文]，篇幅：[目标页数/词数]）。
@@ -812,7 +807,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【6.5】W5 Conclusion 结论</strong></summary>
+<summary><strong>Conclusion</strong></summary>
 
 ```text
 你是顶会论文写作搭档，起草「Conclusion 结论」（语言：[英文/中文]，篇幅：[150–250 词]）。
@@ -830,7 +825,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【6.6】W6 Related Work 相关工作</strong>（同会话按 L1→L2→L3 推进）</summary>
+<summary><strong>Related Work</strong></summary>
 
 ```text
 你是顶会论文写作搭档，协助我完成「Related Work 相关工作」（语言：[英文/中文]，篇幅：[目标页数/词数]）。
@@ -853,13 +848,13 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-<h2 id="step-7">Step 7 终审、模拟审稿与闭环</h2>
+<h2 id="review">终审与 Rebuttal</h2>
 
 **目的**：交稿前做最后一道机器+人工全量防线；投稿后高效打 Rebuttal；把踩坑和经验回流到下一篇课题，跑成完整闭环。
 **人把关**：所有数字与引用 100% 核实；处置模拟审稿 Top 3 拒稿风险；从头到尾亲自逐句通读终稿。
 
 <details markdown="1">
-<summary><strong>【7.1】全文总对账 + 交稿前 10 项快检</strong> <code>[新会话]</code></summary>
+<summary><strong>全文总对账与交稿快检</strong> <code>新会话</code></summary>
 
 ```text
 你是独立终审校对员，对全文做最终事实对账、格式验收与 10 项红线快检。
@@ -891,7 +886,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【7.2】模拟审稿会（3 审稿人 + AC + Rebuttal 预演）</strong> <code>[新会话]</code></summary>
+<summary><strong>模拟审稿与 Rebuttal 预演</strong> <code>新会话</code></summary>
 
 **A. 独立审稿人（开 3 个新会话分别复制执行，互相不可见）**
 
@@ -934,7 +929,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【7.3】正式 Rebuttal 攻坚</strong> <code>[投稿后]</code></summary>
+<summary><strong>正式 Rebuttal</strong> <code>投稿后</code></summary>
 
 ```text
 你是 Rebuttal 策略助手，拆解真实审稿意见并起草反击方案。
@@ -955,7 +950,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>【7.4】结项沉淀与回流下一课题</strong> <code>[闭环终点]</code></summary>
+<summary><strong>结项沉淀</strong></summary>
 
 ```text
 你是科研知识管理助手，在录用或转投后把本课题的可复用资产沉淀下来，反哺下一课题。
@@ -976,10 +971,10 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 
 ---
 
-<h2 id="appendix">附录：最小模板库</h2>
+<h2 id="templates">常用模板</h2>
 
 <details markdown="1">
-<summary><strong>A. 课题目录结构</strong></summary>
+<summary><strong>课题目录结构</strong></summary>
 
 ```text
 <课题名>/
@@ -1005,7 +1000,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>B. AGENTS.md（项目级 Agent 铁律模板）</strong></summary>
+<summary><strong>AGENTS.md 模板</strong></summary>
 
 ```markdown
 # 课题协作铁律（Agent 必读）
@@ -1032,7 +1027,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>C. spine.md（主线卡模板）</strong></summary>
+<summary><strong>spine.md 模板</strong></summary>
 
 ```markdown
 # 主线卡  v1  更新于 YYYY-MM-DD
@@ -1066,7 +1061,7 @@ summary: "An end-to-end human-AI research workflow and prompt playbook covering 
 </details>
 
 <details markdown="1">
-<summary><strong>D. decisions.md / notation.md / eval_protocol.md / ledger.csv 模板</strong></summary>
+<summary><strong>决策、符号、评测与台账模板</strong></summary>
 
 ```markdown
 # decisions.md 表头

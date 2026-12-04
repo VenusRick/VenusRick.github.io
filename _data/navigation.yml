@@ -3,8 +3,8 @@ main:
   - title: "About"
     url: "/#about-me"
 
-  - title: "Research Notes"
+  - title: "Notes"
     url: "/notes/"
 
-  - title: "Research Manual"
+  - title: "Manual"
     url: "/notes/research-manual/"

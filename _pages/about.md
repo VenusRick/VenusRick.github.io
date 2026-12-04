@@ -10,15 +10,15 @@ redirect_from:
 
 <span class="anchor" id="about-me"></span>
 
-# About Me
+# About
 
 I am currently a Ph.D. student. My research interests focus on **Encrypted Traffic Classification** and **Network Traffic Analysis**.
 
 This site primarily organizes my personal research notes and technical documents. Feel free to contact me via [yuqiming1014@gmail.com](mailto:yuqiming1014@gmail.com).
 
-<span class="anchor" id="research-notes"></span>
+<span class="anchor" id="notes"></span>
 
-# Research Notes
+# Notes
 
 {% assign sorted_notes = site.notes | sort: "date", "last" | reverse %}
 {% if sorted_notes.size > 0 %}
@@ -26,9 +26,9 @@ This site primarily organizes my personal research notes and technical documents
   {% for note in sorted_notes limit: 10 %}
   <li class="note-item">
     <div class="note-item-header">
-      {% if note.date %}<span class="note-item-date">{{ note.date | date: "%Y-%m-%d" }}</span>{% endif %}
-      {% if note.category and note.category != "" %}<span class="note-badge">{{ note.category }}</span>{% endif %}
       <a class="note-item-title" href="{{ note.url | relative_url }}">{{ note.title }}</a>
+      {% if note.category and note.category != "" %}<span class="note-badge">{{ note.category }}</span>{% endif %}
+      {% if note.date %}<span class="note-item-date">{{ note.date | date: "%Y-%m-%d" }}</span>{% endif %}
     </div>
     {% if note.summary and note.summary != "" %}
       <p class="note-item-summary">{{ note.summary }}</p>
@@ -36,7 +36,7 @@ This site primarily organizes my personal research notes and technical documents
   </li>
   {% endfor %}
 </ul>
-<p><a href="{{ '/notes/' | relative_url }}">View all notes by category &rarr;</a></p>
+<p><a href="{{ '/notes/' | relative_url }}">All notes &rarr;</a></p>
 {% else %}
-<p class="placeholder-hint">No research notes yet.</p>
+<p class="placeholder-hint">No notes yet.</p>
 {% endif %}
