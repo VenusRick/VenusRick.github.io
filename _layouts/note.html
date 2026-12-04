@@ -28,7 +28,7 @@ layout: default
   {% endif %}
 </header>
 
-<div class="note-body">
+<div class="note-body" id="note-body">
   {{ content }}
 </div>
 
@@ -37,3 +37,61 @@ layout: default
   <span class="note-footer-sep">&middot;</span>
   <a href="{{ '/' | relative_url }}">Back to Homepage</a>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var body = document.getElementById("note-body");
+  if (!body) return;
+
+  // Add Expand All / Collapse All toolbar when page has multiple <details>
+  var detailsList = body.querySelectorAll("details");
+  if (detailsList.length >= 3) {
+    var toolbar = document.createElement("div");
+    toolbar.className = "note-details-toolbar";
+    var expandBtn = document.createElement("button");
+    expandBtn.type = "button";
+    expandBtn.className = "note-tool-btn";
+    expandBtn.textContent = "Expand All (" + detailsList.length + ")";
+    expandBtn.addEventListener("click", function () {
+      detailsList.forEach(function (d) { d.open = true; });
+    });
+    var collapseBtn = document.createElement("button");
+    collapseBtn.type = "button";
+    collapseBtn.className = "note-tool-btn";
+    collapseBtn.textContent = "Collapse All";
+    collapseBtn.addEventListener("click", function () {
+      detailsList.forEach(function (d) { d.open = false; });
+    });
+    toolbar.appendChild(expandBtn);
+    toolbar.appendChild(collapseBtn);
+    body.insertBefore(toolbar, body.firstChild);
+  }
+
+  // Add Copy button to every fenced code block
+  var codeBlocks = body.querySelectorAll("div.highlighter-rouge, pre > code");
+  var handled = new Set();
+  codeBlocks.forEach(function (el) {
+    var container = el.classList.contains("highlighter-rouge") ? el : el.parentElement;
+    if (!container || handled.has(container)) return;
+    handled.add(container);
+    var codeEl = container.querySelector("code");
+    if (!codeEl) return;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "code-copy-btn";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", function () {
+      var text = codeEl.innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+        });
+      }
+    });
+    container.style.position = "relative";
+    container.appendChild(btn);
+  });
+});
+</script>

@@ -5,3 +5,6 @@ main:
 
   - title: "Research Notes"
     url: "/notes/"
+
+  - title: "Research Manual"
+    url: "/notes/research-manual/"
