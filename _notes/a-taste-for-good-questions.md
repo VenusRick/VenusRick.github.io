@@ -1,7 +1,7 @@
 ---
 title: "A Taste for Good Questions"
 date: 2026-12-13
-category: "Research"
+category: "Thought"
 tags: [AI, Methodology]
 summary: "When should an AI follow my lead, and when should it question a story we both want to believe?"
 excerpt: "A conversation about research taste, the last row of an experiment table, and what it takes to change your mind."

@@ -1,7 +1,7 @@
 ---
 title: "Talk About Research"
 date: 2026-12-13
-category: "Research"
+category: "Thought"
 tags: [AI, Methodology]
 summary: "The tenth photograph always comes before the twentieth. Does that mean we caught the defect sooner?"
 excerpt: "A conversation about how to do research, how to do it well, and how to choose a question worth asking."
